@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 656" fill="none" stroke="#163874" stroke-width="2">
+  <path pathLength="1" d="M128 524H406"/>
+  <path pathLength="1" d="M128 524H-1"/>
+  <path pathLength="1" d="M128 524V656"/>
+  <path pathLength="1" d="M128 524V416"/>
+  <path pathLength="1" d="M128 524L14.69 416" data-origin=""/>
+  <path pathLength="1" d="M128 524L249.83 416"/>
+  <path pathLength="1" d="M128 524L698 332"/>
+  <path pathLength="1" d="M404 524A276 276 0 0 0 382 416"/>
+  <path pathLength="1" d="M404 524A276 276 0 0 1 370.39 656"/>
+  <path pathLength="1" d="M468 222L718 0"/>
+</svg>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nina2vol.github.io/ano-tur/sitemap.xml
