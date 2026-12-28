@@ -45,15 +45,15 @@ const header=active=>`<header id="top" class="blue"><div class="wrap head">${log
 const contact=()=>`<section class="contact" id="contact"><div class="wrap two">
 <div class="contact-title"><p class="label">Связаться с нами</p><h2>Обсудим<br><em>проект?</em>${rays('contact-small','compact')}</h2>
 <p>Есть идея научного, инженерного или образовательного проекта? Расскажите нам о ней.</p><a class="email" href="mailto:${email}">${email}</a></div>
-<form id="request" data-address="${email}" autocomplete="on">
-<label class="field"><input autocomplete="name" autocapitalize="sentences" maxlength="80" placeholder=" " required><span>Имя</span></label>
-<label class="field"><input autocomplete="organization" maxlength="120" placeholder=" "><span>Компания / организация</span></label>
-<label class="field"><input autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder=" " required><span>Телефон или электронная почта</span></label>
-<label class="field"><textarea rows="3" placeholder=" " maxlength="1100" required></textarea><span>Расскажите о вашей задаче</span></label>
-<label class="consent"><input type="checkbox" required>Согласен на обработку данных для ответа на обращение</label>
+<form id="request" class="ym-hide-content" data-address="${email}" autocomplete="on">
+<label class="field"><input class="ym-disable-keys" autocomplete="name" autocapitalize="sentences" maxlength="80" placeholder=" " required><span>Имя</span></label>
+<label class="field"><input class="ym-disable-keys" autocomplete="organization" maxlength="120" placeholder=" "><span>Компания / организация</span></label>
+<label class="field"><input class="ym-disable-keys" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder=" " required><span>Телефон или электронная почта</span></label>
+<label class="field"><textarea class="ym-disable-keys" rows="3" placeholder=" " maxlength="1100" required></textarea><span>Расскажите о вашей задаче</span></label>
+<label class="consent"><input class="ym-disable-keys" type="checkbox" required>Согласен на обработку данных для ответа на обращение</label>
 <button class="btn" type="submit" disabled>Подготовить письмо ${arrow}</button>
 <p class="hint">Откроется ваша почта. Проверьте письмо и отправьте его на ${email}.</p>
-<div id="draft" hidden><label>Текст письма<textarea readonly rows="6"></textarea></label><button type="button" class="link copy">Скопировать текст</button><p role="status"></p></div>
+<div id="draft" class="ym-hide-content" hidden><label>Текст письма<textarea class="ym-disable-keys" readonly rows="6"></textarea></label><button type="button" class="link copy">Скопировать текст</button><p role="status"></p></div>
 <noscript>Напишите нам на <a href="mailto:${email}">${email}</a></noscript>
 </form>${rays('contact','wide')}</div></section>`;
 const footer=()=>`<footer class="blue"><div class="wrap foot">${logo}${nav('','foot-nav')}${link('Наверх','#top','up')}<small>© АНО «Территория устойчивого развития»</small>${link('Обсудить проект','#contact','foot-talk')}</div></footer>`;
@@ -70,6 +70,18 @@ function page(id,name,active,description,render){
  out(id+'.html',`<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+if (location.hostname === 'nina2vol.github.io' && location.pathname.startsWith('/ano-tur/')) {
+  (function(m,e,t,r,i,k,a){
+    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for(var j=0;j<e.scripts.length;j++){if(e.scripts[j].src===r)return;}
+    k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a);
+  })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=116061986','ym');
+  ym(116061986,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',
+    referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+}
+</script>
 <title>${titleText}</title><meta name="description" content="${meta}">
 <meta name="theme-color" content="#163874">${origin ? `<link rel="canonical" href="${url}">` : ''}
 <meta property="og:title" content="${titleText}"><meta property="og:description" content="${meta}">
@@ -78,7 +90,8 @@ function page(id,name,active,description,render){
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script>
-</head><body class="p-${id}"><a class="skip" href="#main">К содержанию</a>
+</head><body class="p-${id}"><noscript><div><img src="https://mc.yandex.ru/watch/116061986" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<a class="skip" href="#main">К содержанию</a>
 ${format(header(active)+'<main id="main">'+body+contact()+'</main>'+footer())}
 </body></html>`);
 }

@@ -1,5 +1,20 @@
 'use strict';
 
+function goal(name) {
+  window.ym?.(116061986, 'reachGoal', name);
+}
+
+if (['imake', 'arctic', 'inhub', 'powertech'].some(id => document.body.classList.contains('p-' + id))) {
+  goal('ano_case_view');
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link) return;
+  if (link.protocol === 'mailto:') goal('ano_email_click');
+  else if (link.hash === '#partners') goal('ano_partner_view');
+  else if (link.hash === '#contact') goal('ano_contact_click');
+}, true);
+
 const menu = document.getElementById('menu');
 const menuButton = document.querySelector('.open-menu');
 const filter = document.getElementById('filter');
@@ -73,6 +88,12 @@ if (filter) {
 // Составляем письмо локально. Поля формы не отправляются на сервер.
 const form = document.getElementById('request');
 const [person, company, contact] = form.querySelectorAll('input');
+function trackFirstInput(event) {
+  if (event.target.type === 'checkbox' || !event.target.value.trim()) return;
+  form.removeEventListener('input', trackFirstInput);
+  goal('ano_form_start');
+}
+form.addEventListener('input', trackFirstInput);
 const message = form.querySelector('textarea');
 const draft = document.getElementById('draft');
 const result = draft.querySelector('textarea');
@@ -125,6 +146,7 @@ form.addEventListener('submit', event => {
   ];
   result.value = lines.join('\n');
   draft.hidden = false;
+  goal('ano_draft_ready');
   statusText.textContent = 'Если почта не открылась, скопируйте текст и отправьте его на ' + form.dataset.address;
   draft.scrollIntoView({block:'nearest'});
   const subject = encodeURIComponent('Обсудить проект с АНО ТУР');
